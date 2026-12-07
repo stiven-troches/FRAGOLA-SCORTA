@@ -2,7 +2,7 @@
 # Imagen base fijada por digest (índice multiarquitectura de node:24-alpine, consultado en Docker Hub el 2026-11-21).
 # Dependabot (ecosistema docker en .github/dependabot.yml) propone las actualizaciones del digest.
 
-FROM node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5 AS build
+FROM node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54 AS build
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
@@ -13,7 +13,7 @@ COPY scripts ./scripts
 COPY public ./public
 RUN npm run build
 
-FROM node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5
+FROM node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
 # tini como PID 1: reenvía SIGTERM al proceso de Node y recoge procesos huérfanos.
 RUN apk add --no-cache tini
 ENV NODE_ENV=production HOST=0.0.0.0 PORT=3000 DATA_DIR=/data
